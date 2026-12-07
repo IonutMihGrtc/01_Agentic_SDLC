@@ -6,7 +6,7 @@ This standalone, four-challenge workshop is adapted from the Microsoft [MicroHac
 
 Build with **Octocat Supply**, a full-stack supply-chain application, while practising an agentic software development loop: understand a repository, implement features, refine requirements, test, and review with GitHub Copilot.
 
-The application includes a **React + Vite + Tailwind** frontend, four interchangeable REST APIs (TypeScript, C#, Python, and Java), and a shared **SQLite** schema. Choose one API variant; the workshop concepts are language-agnostic.
+The application includes a **React + Vite + Tailwind** frontend, four interchangeable REST APIs (TypeScript, C#, Python, and Java), and a shared **SQLite** schema. **Use the TypeScript API plus frontend by default** so you need only one application runtime. C#, Python, and Java are optional tracks; the workshop concepts are language-agnostic.
 
 ```mermaid
 flowchart LR
@@ -22,21 +22,25 @@ flowchart LR
 
 This shortened workshop focuses on local development and the core plan → implement → test → review loop. Azure deployment, production operations, and later challenges are intentionally not included.
 
+For this event, use the **GitHub Copilot desktop app with local sessions**. Clone the event repository to your computer and keep your exercise changes local. No fork, team repository, Git push, or pull request is required. Local-only describes where code runs and changes are kept; Copilot still needs network access to its AI service.
+
 ## Repository contents
 
 - [`src/`](src/README.md): the Octocat Supply frontend, all four API variants, shared database, tests, and build commands.
-- [`.devcontainer/`](.devcontainer/): a Codespaces/dev-container environment with the required application runtimes.
-- [`.vscode/`](.vscode/): editor tasks, launch configurations, and MCP configuration for the retained exercises.
+- [`.devcontainer/`](.devcontainer/): optional local Dev Container configuration for participants who already use containers; not required for the Copilot app path.
+- [`.vscode/`](.vscode/): optional VS Code tasks, launch configurations, and MCP configuration. The app does not require VS Code or automatically inherit its MCP setup.
 - [`.github/`](.github/): repository Copilot instructions, path-specific guidance, a design skill, and the Challenge 3 requirement-refinement agent.
 - [`assets/`](assets/): the Challenge 3 backlog and mock WorkIQ organizational inputs.
-- [`scripts/`](scripts/README.md): optional Bash and PowerShell helpers for seeding the backlog into GitHub Issues.
+- [`scripts/`](scripts/README.md): organizer-only helpers for seeding GitHub Issues, not part of participant setup.
 
 ## Prerequisites
 
-- A GitHub account with access to this repository and an active GitHub Copilot entitlement.
-- VS Code with the GitHub Copilot extensions, either in GitHub Codespaces, the included Dev Container, or a local environment.
-- Node.js for the frontend plus the runtime for your chosen API track. The Dev Container includes Node.js, Python, .NET, and Java.
-- GitHub CLI is optional; it is needed only for the backlog-seeding helper and GitHub MCP workflows.
+1. Follow the [event welcome page](https://github.com/devx-connect-bucharest-2026/.github/blob/main/profile/README.md): accept the organization invitation with your personal GitHub account, install Git and the **GitHub Copilot app** (not GitHub Desktop), and sign in with that same account.
+2. Confirm Copilot access. AI features require Copilot access or a configured model provider. **Event AI credit activation and funding are unconfirmed.** If prompted to buy a plan, enter payment details, or supply an API key, stop and ask an organizer to confirm your access. Joining the organization alone does not activate credits.
+3. Install **Node.js 22.20+ within the 22.x line, or Node.js 24.12+ within 24.x**, with npm. Node.js 24 matches the included Dev Container; use a current patch of either workshop line. These floors cover the locked dependencies, including platform-specific packages. The app does not install Node.js, npm, or optional language SDKs.
+4. Follow [Challenge 1](challenges/challenge-01.md) to clone `devx-connect-bucharest-2026/01_Agentic_SDLC`, start a **local** session, and install/run the TypeScript API and frontend.
+
+The [build and test guide](src/docs/build.md) explains the version evidence, exact commands, browser-test setup, and optional language tracks. VS Code, Docker/Dev Containers, Make, GitHub CLI, and MCP servers are **not prerequisites** for the default track. Do not select Codespaces, cloud agents, or remote execution for this event.
 
 ## Challenges
 

@@ -26,9 +26,11 @@ When generating suggestions:
 8. Prefer environment variable driven configuration; avoid hard‑coded paths/secrets.
 
 ## Monorepo Workflow
-- Build and test via the `src/Makefile` (run targets from `src/`): `make build` / `make test` / `make dev` cover all variants, and per-language targets like `make build-ts`, `make test-ts`, `make dev-ts` scope to one implementation.
-- Install dependencies with the install targets: `make install` (everything) or per-language `make install-ts`, `make install-cs`, `make install-py`, `make install-java`, `make install-frontend`.
-- Keep PRs scoped: code + tests + docs (architecture or build notes) when behavior changes.
+- This event uses local GitHub Copilot app sessions. Default to the TypeScript API plus frontend. Do not fork, create team repositories, push, open pull requests, or file issues for participant exercises. Keep changes and requirement briefs local; no cloud execution or billing changes.
+- Use the direct npm commands in `src/docs/build.md` for the default track, including one-pass API tests and the Make-free Playwright setup. Run commands in the current session's working directory, not another checkout.
+- Optional `src/Makefile` targets (run from `src/`): `make build` / `make test` / `make dev` cover the TypeScript API plus frontend, not all variants. Per-language targets scope to one implementation.
+- `make install` installs the TypeScript API plus frontend. Other tracks use `make install-cs`, `make install-py`, or `make install-java` separately.
+- Keep local diffs scoped: code + tests + docs (architecture or build notes) when behavior changes.
 - Update related instruction files if new folders or architectural slices are introduced.
 
 ## Do Not Repeat

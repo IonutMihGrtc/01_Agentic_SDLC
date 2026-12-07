@@ -2,6 +2,8 @@
 
 ASP.NET Core (.NET 10) port of the OctoSupply API.
 
+This is an **optional local workshop track**. The default is the TypeScript API plus frontend. Install the **.NET 10 SDK** separately; the Copilot app does not install it. Run the commands below from `src/api-cs` in your local session. Keep changes local, without a push or pull request.
+
 ## Run
 
 ```bash
@@ -33,8 +35,10 @@ and seeds from:
 
 ## Tests
 
-Run C# tests from the `src/` directory:
+From `src/api-cs-tests`:
 
-```bash
-make test-cs
+```text
+dotnet test
 ```
+
+See the [local build and test guide](../docs/build.md#optional-api-tracks) for build commands and the shared frontend setup.

@@ -2,6 +2,8 @@
 
 This folder holds **custom agents** for the repo. This README is a short "anatomy of a custom agent" so you can read one, use one, and build your own — the working example here is [`requirement-refiner.agent.md`](requirement-refiner.agent.md), built for the Challenge 3 requirement-refinement stretch.
 
+**Event path:** use the Copilot app locally and keep the requirement brief in the session or a local file. Do not configure MCP or file GitHub Issues for this workshop. Tool names and agent discovery vary by client; `.vscode/mcp.json` does not configure the app. If this agent's configured tools are unavailable, ask the default app agent to follow its local read-and-refine process using `assets/workiq/` and `assets/backlog.md`, without external tools. The VS Code/MCP examples below describe an optional configuration, not participant prerequisites.
+
 ## What is a custom agent?
 
 A custom agent is a reusable chat persona: a set of **instructions** plus a scoped list of **tools** that the AI adopts when you switch to it. Instead of re-explaining a role and hand-picking tools every time, you save the configuration once and select it whenever you need it.
@@ -35,11 +37,11 @@ Only `tools` and the body really shape behaviour; everything else is presentatio
 - **`argument-hint`** — nudges you to point it at `assets/workiq/` to start.
 - **`tools: ['codebase', 'search', 'web', 'github-remote/search_issues', 'github-remote/create_issue']`** — a **read-only analysis core plus one tightly-scoped write capability**. `codebase` and `search` read repo files and the WorkIQ artifacts; `web` pulls external context — none of them can change your workspace. The two `github-remote/...` entries add exactly one write action (create an issue) and one search action (to dedupe before creating), and nothing else. The guardrail here is deliberate on two fronts: **no file-editing or terminal tools** (it can't touch code or run commands), and the write capability is **scoped to two named tools rather than the whole server**. Note what is *not* here: `github-remote/*` would hand the agent the entire GitHub toolset (closing issues, pushing code, editing PRs…). Least privilege is a design choice — grant only the one or two tools the task needs.
 - **Write access ≠ autonomy.** Granting `create_issue` doesn't mean the agent files issues on its own. The body pairs that capability with a **mandatory human-confirmation step**: it confirms the need, title, labels, and target repo, and creates **exactly one** issue only after an explicit yes — with a paste-ready-markdown fallback if the MCP server isn't available. A write tool in `tools` and a human-in-the-loop instruction in the body are two halves of the same guardrail.
-- **Referencing MCP tools.** In `tools`, an MCP tool is written as `<serverName>/<toolName>` (e.g. `github-remote/create_issue`); `<serverName>/*` would include *all* of that server's tools. Here `github-remote` is the hosted GitHub MCP server preconfigured in [`.vscode/mcp.json`](../../.vscode/mcp.json) with the `issues` toolset, so `create_issue` and `search_issues` are available without any extra setup.
+- **Referencing MCP tools.** In `tools`, an MCP tool is written as `<serverName>/<toolName>` (e.g. `github-remote/create_issue`); `<serverName>/*` would include *all* of that server's tools. Here `github-remote` is configured for VS Code in [`.vscode/mcp.json`](../../.vscode/mcp.json) with the `issues` toolset. Availability still depends on that client's authentication and setup; it is not inherited by the Copilot app.
 - **`model` is omitted** on purpose, so it runs with whatever model you've selected (no dependency on a model name that might not exist in your environment).
 - **The body** is the system prompt: a **Role**, the **Inputs** it may read, a numbered **Process**, a fixed **Output format** (the "Requirement brief"), and explicit **Guardrails**. The clear headings aren't just for humans — a well-structured prompt gives the agent a reliable routine to follow.
 
-## How to use it
+## Optional VS Code example (outside the event path)
 
 1. Open **Copilot Chat** in VS Code.
 2. Select **Requirement Refiner** from the agent dropdown.

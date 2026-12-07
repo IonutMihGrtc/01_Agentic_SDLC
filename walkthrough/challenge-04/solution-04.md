@@ -17,14 +17,15 @@ Suggested pacing:
 ```
 Run existing tests (baseline green)      ~5 min
 Find the gaps with Copilot               ~5 min
-Extend coverage (unit + component)      ~12 min
+Extend coverage (API + browser flows)   ~12 min
 Agent-assisted review                    ~5 min
 Fix findings                             ~3 min
 ```
 
 ### Task 1: Establish a green baseline
 
-- Run the existing API and frontend suites and confirm they pass. If the baseline fails on a clean checkout, it's usually an environment issue from Challenge 1 — fix that first (Codespaces), then re-run.
+- Run the [existing API and frontend commands](../../src/docs/build.md#run-the-existing-tests) in your local session. The frontend command runs Playwright Chromium, not component tests. Keep both local servers running and disable automatic Make startup as documented.
+- If the baseline fails, record the command and error, then check runtimes, ports, dependencies, and browser installation. Distinguish environment failures from application failures; do not switch to Codespaces or hide a failing test.
 
 ### Task 2: Find the gaps
 
@@ -38,19 +39,20 @@ Fix findings                             ~3 min
 
 ### Task 4: Agent-assisted review
 
-- Run the code review agent (or Copilot review) on your recent changes.
+- Ask the Copilot app's agent to review the local diff and inspect **Changes** yourself. No hosted review, Git push, or pull request is needed.
 - Triage findings by the escalation order: **security / data integrity → correctness → performance → maintainability → style.** Fix the top; note the rest. Don't drown in nits.
 
 ### Task 5: Fix findings
 
 - Address the security/correctness issues surfaced by tests and review; confirm the suites are green again.
+- Both existing API and frontend suites must pass before marking the challenge complete. Keep the command and error for any unresolved baseline or environment failure, and report validation as incomplete until it is resolved and the suites pass.
 
 ## Optional stretch — model selection & context budgeting
 
-- **Compare models** — generate tests once in Auto and once with an explicitly selected model; record a decision rule for when to use each.
+- **Compare models** - Only if confirmed access already includes them, compare Auto (if available) and an explicitly selected model. Otherwise compare prompts with the current model. Do not buy access or assume event credits are active.
 - **Set a context budget** — decide a max number of files and max reference length per file before prompting, and stick to it.
 - **Note the trade-off** — capture how the budget affected quality vs. noise. The reflection is the deliverable.
 
 You successfully completed challenge 4! 🚀🚀🚀
 
-This is the final walkthrough in the four-challenge workshop. Return to the [workshop overview](../../README.md).
+This is the final walkthrough in the four-challenge workshop. Save wanted changes outside a temporary session worktree before deleting or archiving it. Return to the [workshop overview](../../README.md).

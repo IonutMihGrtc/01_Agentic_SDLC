@@ -8,6 +8,8 @@ Duration: 30 minutes
 
 Complete [Challenge 1](../challenge-01/solution-01.md) — a working app and a responding Copilot — before starting.
 
+Continue in the same **local Copilot app session**. Use **Changes** to inspect the diff. No Git push or pull request is needed.
+
 ## Approach
 
 The emphasis is **using Copilot well**, not just writing code. Aim for a minimal, working cart (add / update qty / remove / total), not a perfect one.
@@ -42,6 +44,7 @@ Validate end to end                           ~4 min
 ### Task 5: Validate end to end
 
 - Exercise add / update qty / remove in the running app and confirm the displayed total updates correctly.
+- Restart the API after backend edits; keep the frontend running. Use the [local build and test commands](../../src/docs/build.md).
 
 ## Common blockers
 

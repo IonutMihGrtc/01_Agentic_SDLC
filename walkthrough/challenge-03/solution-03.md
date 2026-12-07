@@ -6,7 +6,7 @@ Duration: 60 minutes
 
 ## Prerequisites
 
-Complete [Challenge 2](../challenge-02/solution-02.md). If the backlog has been seeded as GitHub Issues, have the Issues tab open.
+Complete [Challenge 2](../challenge-02/solution-02.md). Continue in the same local Copilot app session and open `assets/backlog.md`. No GitHub Issues or external context server is needed.
 
 ## Approach
 
@@ -24,7 +24,7 @@ Agent-assisted review                    ~8 min
 
 ### Task 1: Choose a backlog item
 
-- Pick one from `assets/backlog.md` — payment integration for the cart, order history, product search/filtering, or inventory management are good candidates. If seeded as Issues, pick a real labelled issue.
+- Pick one from the local `assets/backlog.md`. Order history, product search/filtering, or inventory management are good candidates. If choosing payment integration, use a local mock, not a payment account, credentials, or live charges.
 
 ### Task 2: Plan with the agent first
 
@@ -37,17 +37,17 @@ Agent-assisted review                    ~8 min
 
 ### Task 4: Add tests
 
-- Cover the new logic with unit tests (API/repository) and component tests where relevant. Letting the agent draft tests first (TDD-style) is fine. Don't let implementation eat the whole hour — reserve time for tests.
+- Cover new logic with existing API/repository tests and Playwright frontend flows. Use the [local test guide](../../src/docs/build.md#run-the-existing-tests), not a new test framework. Reserve time for tests; drafting them before implementation is fine.
 
 ### Task 5: Agent-assisted review
 
 - Before calling it done, ask Copilot to review your change for correctness, security, and data integrity, and fix what it surfaces.
 
-## Optional stretch — harnesses, MCP & requirement refinement
+## Optional stretch - local planning and requirement refinement
 
-- **Compare harnesses** — run the planning step in Copilot CLI vs. the Copilot App / IDE chat; write a decision rule for quick fix vs. multi-file change.
-- **Wire in an MCP server** — connect the GitHub MCP server to pull real backlog context (issues, PRs); note what stays local-only vs. what the server can see.
-- **Refine a requirement from WorkIQ signal** — point the agent at `assets/workiq/` (Teams thread, support-ticket digest, stakeholder email). Synthesize across the artifacts, **separate a genuinely-new need from noise and from work already on the backlog**, and shape it into an issue-ready requirement: problem statement → acceptance criteria → scoped tasks (optionally a GitHub Issue). There is deliberately **no answer key** — realistic noise is mixed in, and the skill being assessed is the refinement, not guessing a specific feature. A good refinement has a clear problem statement, testable acceptance criteria, timebox-sized scope, and evidence the new need was separated from backlog/noise. The **Requirement Refiner** custom agent (`.github/agents/`) can guide this and will not name a "correct" feature.
+- **Compare planning approaches** - Use the app to compare a quick-fix plan and a multi-file change plan. No separate CLI or editor is needed.
+- **Discuss context boundaries** - Identify local inputs and what an external MCP server could access, without configuring one or writing to GitHub.
+- **Refine a requirement from WorkIQ signal** - Point the agent at `assets/workiq/` (Teams thread, support-ticket digest, stakeholder email). Separate a genuinely new need from noise and work already on the backlog. Produce an issue-ready local brief with a problem statement, testable acceptance criteria, and tasks sized for the timebox. There is no answer key. Use **Requirement Refiner** if available, or ask the default agent to follow its local read-and-refine instructions without external tools. Do not file an issue, push, or open a pull request.
 
 ## Common blockers
 

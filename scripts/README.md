@@ -2,11 +2,13 @@
 
 Optional utility scripts for the four-challenge Agentic SDLC workshop.
 
+**Organizer-only for this local-only event.** Participants use [`assets/backlog.md`](../assets/backlog.md) directly. Do not run issue-seeding scripts as part of setup or Challenge 3. They write to GitHub and require permissions that the participant path does not need.
+
 ## `seed-backlog.sh` / `seed-backlog.ps1` — Seed the Challenge 3 backlog
 
 These scripts create the [Challenge 3 backlog](../assets/backlog.md) as real **GitHub Issues** in a
 repo, so teams pick from a real, prioritised, labelled list instead of inventing a backlog. The seeded
-issues are also what an MCP server can pull as **real backlog context** in the Challenge 3 optional stretch.
+issues can provide context for other workshop formats. The current event uses local files without an MCP server.
 
 Both scripts do the same thing — use the `.sh` on macOS/Linux and the `.ps1` on Windows.
 
@@ -62,7 +64,7 @@ any changes.
 
 ### When to run it
 
-- **Before Challenge 3, if you want real GitHub Issues.** The Markdown backlog is already sufficient
-  for the workshop, so this is optional.
+- **Organizers only, outside participant setup**, if a different workshop format needs GitHub Issues.
+  The local Markdown backlog is sufficient for this event.
 - Do a `--dry-run` first to confirm the target repository and see the list before creating anything.
 - It is safe to re-run if items are missed or added later — duplicates are skipped by title.

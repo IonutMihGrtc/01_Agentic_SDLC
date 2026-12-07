@@ -8,6 +8,8 @@ Deliver a new feature for the Octocat Supply application by completing the incom
 
 The shopping cart is incomplete and lacks payment integration, which is blocking the launch. The focus of this challenge is **using Copilot well** — giving it the right context and iterating — not just writing code.
 
+Continue in the **same local Copilot app session** from Challenge 1, using the TypeScript API by default. Keep all changes local; no push or pull request is needed. Ask for a plan first, then implement in small steps and inspect the app's **Changes** view.
+
 ## Actions
 
 * **Understand the current state** — Review the existing cart-related code in the frontend and API. Use Copilot to explain what exists and what's missing.
@@ -15,6 +17,8 @@ The shopping cart is incomplete and lacks payment integration, which is blocking
 * **Implement the API** — Add or complete the cart endpoints following the repository's patterns (repository pattern, DTOs/types, error handling, consistent HTTP status codes).
 * **Implement the UI** — Wire up the frontend cart view to the API using the React + Vite + Tailwind stack.
 * **Validate** — Manually exercise the cart flow end to end in the running app.
+
+Restart the API after backend edits and keep the frontend running. The [local build and test guide](../src/docs/build.md) has the exact commands.
 
 ## Success criteria
 
@@ -33,4 +37,4 @@ The shopping cart is incomplete and lacks payment integration, which is blocking
 
 * [Prompt engineering for GitHub Copilot](https://docs.github.com/en/copilot/using-github-copilot/prompt-engineering-for-github-copilot)
 * [Best practices for using GitHub Copilot](https://docs.github.com/en/copilot/using-github-copilot/best-practices-for-using-github-copilot)
-* [Getting started with Copilot Chat](https://docs.github.com/en/copilot/github-copilot-chat/using-github-copilot-chat)
+* [Working with Copilot app sessions](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions)

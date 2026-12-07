@@ -12,7 +12,7 @@ Express.js TypeScript backend API server (port **3000**)
 - TypeScript type definitions and validation
 
 ### `/api-cs`
-ASP.NET Core .NET 10 backend API server (port **3000**)
+ASP.NET Core .NET 10 backend API server (port **3000**, optional track)
 - Port of the TypeScript API using C# records, repositories, and controllers
 - Microsoft.Data.Sqlite with shared migration SQL
 - Swashbuckle OpenAPI/Swagger documentation
@@ -24,13 +24,13 @@ C# test project for the .NET API
 - References `/api-cs` as the system under test
 
 ### `/api-py`
-FastAPI backend API server (port **3000**)
+FastAPI backend API server (port **3000**, optional track)
 - Port of the TypeScript API using Pydantic models, async repositories, and APIRouters
 - aiosqlite with shared migration SQL
 - FastAPI built-in OpenAPI/Swagger documentation
 
 ### `/api-java`
-Spring Boot 3 backend API server (port **3000**)
+Spring Boot 3 backend API server (port **3000**, optional track)
 - Port of the TypeScript API using Java records, JdbcTemplate repositories, and @RestControllers
 - sqlite-jdbc with shared migration SQL
 - SpringDoc OpenAPI documentation
@@ -53,49 +53,35 @@ Architecture and development documentation
 - Build and test procedures
 
 ### `Makefile`
-Cross-platform build automation supporting all language variants.
+Build automation supporting all language variants, with shell-specific requirements. It is optional for the direct npm setup below.
 
 ## Quick Start
 
-```bash
-# In the dev container, dependencies are installed during creation.
+Use a **local GitHub Copilot app session**, as described in [Challenge 1](../challenges/challenge-01.md). No fork, team repository, push, or pull request is required. The recommended track is the TypeScript API plus frontend with **Node.js 22.20+ within 22.x, or 24.12+ within 24.x**, and bundled npm. The app does not install these runtimes.
 
-# Outside the dev container, install dependencies manually.
-make install
+In a terminal starting at the session root:
 
-# Start with TypeScript API (default, port 3000)
-make dev
-
-# Start with a specific API variant
-make dev-ts            # TypeScript API (port 3000) + frontend
-make dev-cs            # C# API       (port 3000) + frontend
-make dev-py            # Python API   (port 3000) + frontend
-make dev-java          # Java API     (port 3000) + frontend
-
-# Start API only (no frontend)
-make dev-api-ts
-make dev-api-cs
-make dev-api-py
-make dev-api-java
-
-# Install dependencies for a specific variant
-make install-ts
-make install-cs
-make install-py
-make install-java
-
-# Build
-make build-ts
-make build-cs
-make build-py
-make build-java
-
-# Test
-make test-ts
-make test-cs
-make test-py
-make test-java
+```text
+cd src
+cd api-ts
+npm ci
+npm run build
+npm run dev
 ```
+
+In a second terminal starting at the session root:
+
+```text
+cd src
+cd frontend
+npm ci
+npm run build
+npm run dev
+```
+
+Open <http://localhost:5137> and <http://localhost:3000/api/products>. Restart the API after backend edits; its development command is not a watcher.
+
+See the [build and test guide](docs/build.md) for exact baseline test commands, Playwright browser installation and the Make-free test path, runtime evidence, troubleshooting, optional language tracks, and Make shortcuts. VS Code and local Dev Containers are optional; Codespaces and cloud execution are not part of this event.
 
 ## API Variants — Port Reference
 
@@ -109,13 +95,13 @@ make test-java
 
 All API variants expose the same REST endpoints and connect to a SQLite database at `./data/app.db` by default. Override with the `DB_FILE` environment variable.
 
-Swagger/OpenAPI docs are available at `/api-docs` for each running API.
+Swagger/OpenAPI docs are available at `/api-docs` for TypeScript and Java, `/docs` for Python, and `/api-docs.json` for C#.
 
 ## Technology Stack
 
 - **TypeScript API**: Node.js, Express.js, better-sqlite3
 - **C# API**: .NET 10, ASP.NET Core, Microsoft.Data.Sqlite, Swashbuckle
-- **Python API**: Python 3.11+, FastAPI, aiosqlite, Pydantic v2
+- **Python API**: Python 3.13 in the Dev Container, FastAPI, aiosqlite, Pydantic v2; no project Python minimum is declared, so use the [optional track guidance](docs/build.md#optional-api-tracks)
 - **Java API**: Java 17, Spring Boot 3, sqlite-jdbc, SpringDoc OpenAPI
 - **Frontend**: React 18, Vite, Tailwind CSS, Playwright (E2E)
 - **Database**: SQLite (shared schema in `/database`)

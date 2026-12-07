@@ -4,12 +4,17 @@ Express + TypeScript reference implementation of the OctoSupply API. The C#, Pyt
 
 ## Run
 
-```bash
-npm install
+Recommended event track: this API plus the frontend. Use Node.js **22.20+ within 22.x, or 24.12+ within 24.x**, with bundled npm. Run these commands in `src/api-ts` inside your local Copilot app session:
+
+```text
+npm ci
+npm run build
 npm run dev
 ```
 
 Default API URL: `http://localhost:3000`
+
+The development command seeds the database and runs `tsx src/index.ts`; it does not watch for changes. Restart it after editing API code. For a compiled start, run `npm run build` then `npm start`.
 
 ## Environment
 
@@ -37,8 +42,12 @@ and seeds from:
 
 ## Tests
 
-Run TypeScript tests from the `src/` directory:
+From `src/api-ts`, run once without watch mode:
 
-```bash
-make test-ts
+```text
+npm run test -- --run
 ```
+
+`npm run test:coverage` runs the existing coverage command. See the [local build and test guide](../docs/build.md) for frontend setup and optional Make targets.
+
+On Windows PowerShell, use `npm.cmd run test -- --run` if the `npm.ps1` wrapper consumes the `--run` flag.

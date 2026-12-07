@@ -32,8 +32,9 @@ The database consists of the following tables:
 
 When you start the server for the first time, the database will be automatically initialized:
 
-```bash
-make dev
+```text
+# From src/api-ts in your local app session
+npm run dev
 ```
 
 This will:
@@ -44,7 +45,7 @@ This will:
 
 ### 2. Manual Database Management
 
-You can also manage the database manually from the root directory:
+You can also manage the database manually from `src/` if Make is already installed:
 
 ```bash
 # Initialize database schema (runs migrations)
@@ -54,13 +55,14 @@ make db-init
 make db-seed
 ```
 
-Alternatively, if you're in the `api-ts/` directory, you can use npm commands directly:
+Without Make or a prior build, run these commands from `src/api-ts`:
 
-```bash
-cd api-ts
-npm run db:init
-npm run db:seed
+```text
+npm run db:init:dev
+npm run db:seed:dev
 ```
+
+After `npm run build`, the compiled equivalents are `npm run db:init` and `npm run db:seed`. See the [local setup guide](build.md) for runtime requirements.
 
 ### 3. Database Location
 

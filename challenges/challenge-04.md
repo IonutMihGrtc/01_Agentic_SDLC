@@ -8,30 +8,32 @@ Bring the testing and review of the application up to Octocat standards by runni
 
 ## Actions
 
-* **Run the existing tests** — Execute the current API and frontend test suites and confirm the baseline passes.
+* **Run the existing tests** — Follow the [local test guide](../src/docs/build.md#run-the-existing-tests): run `npm run test -- --run` in `src/api-ts`, then the existing Playwright suite in `src/frontend` against your running local servers. Record the baseline result, including any failures.
 * **Find the gaps** — Use Copilot to identify untested code paths, especially around the new cart and backlog features.
-* **Extend coverage** — Add unit tests for repository/business logic and component tests for critical UI paths. Include edge cases and error handling.
-* **Review the code** — Use Copilot (and/or the code review agent) to review recent changes for correctness, security, and data integrity.
+* **Extend coverage** — Add API/repository tests and extend existing Playwright flows for critical UI paths. Include edge cases and error handling; the current frontend test script does not run component tests.
+* **Review the code** — In the same local Copilot app session, ask the agent to review recent changes for correctness, security, and data integrity. Inspect the local **Changes** view; no GitHub pull request or hosted review is required.
 * **Fix what you find** — Address issues surfaced by the tests and review, prioritising security and correctness over style.
 
 ## Success criteria
 
-* Existing test suites run green.
+* Existing API and frontend test suites pass.
 * New tests meaningfully increase coverage of the recent features and exercise edge cases and error handling.
 * A code review has been performed and actionable findings addressed.
 
+Record baseline or environment failures with the exact command and error. An unresolved failure means validation is incomplete, not successful; resolve it and rerun the suites before marking the challenge complete.
+
 > Repo rule: only run linters, builds, and tests that **already exist** in the repo — no new test frameworks mid-hack.
 
-This is the final challenge in this four-challenge workshop. Return to the [workshop overview](../README.md) when complete.
+This is the final challenge in this four-challenge workshop. Keep wanted changes outside any temporary session worktree before deleting or archiving the session. Do not push or create a pull request. Return to the [workshop overview](../README.md) when complete.
 
 ### Optional stretch — model selection & context budgeting
 
-* **Compare models** — Generate tests for the same code once in **Auto** mode and once with an **explicitly selected model**. Compare and record a decision rule for when to use each.
+* **Compare models** — If your confirmed access already includes multiple models, generate tests once in **Auto** mode (if available) and once with an **explicitly selected model**. Do not buy access or assume event credits are active. Otherwise compare two prompts with the current model.
 * **Set a context budget** — Before prompting, decide a budget (max number of files, max reference length per file) and stick to it.
 * **Note the trade-off** — Capture how the budget affected quality vs. noise in the generated tests.
 
 ## Learning resources
 
-* [Configuring GitHub Copilot code review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review)
+* [Working with Copilot app sessions and local changes](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions)
 * [Writing tests with GitHub Copilot](https://docs.github.com/en/copilot/using-github-copilot/guides-on-using-github-copilot/writing-tests-with-github-copilot)
 * [Changing the AI model for Copilot Chat](https://docs.github.com/en/copilot/using-github-copilot/ai-models/changing-the-ai-model-for-copilot-chat)
