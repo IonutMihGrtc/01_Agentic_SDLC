@@ -1,14 +1,14 @@
 # Build, run, and test locally
 
-Use the **TypeScript API plus React frontend** for the event. Follow [Challenge 1](../../challenges/challenge-01.md) for Copilot app installation, account access, local cloning, and session selection. Run commands in the app session's local working directory, which may be an isolated worktree.
+Use the **TypeScript API plus React frontend** for the event. Follow [Challenge 1](../../challenges/challenge-01.md) for Copilot app installation, account access, local cloning, and session selection. Paste its [tool-check prompt](../../challenges/challenge-01.md#2-verify-tools-and-copilot-access) and [setup-and-test prompt](../../challenges/challenge-01.md#3-install-and-run-the-default-track) into the agent session. The commands below are optional reference and troubleshooting for that agent-led path. Run them only in the app session's local working directory, which may be an isolated worktree.
 
 No fork, team repository, push, pull request, cloud infrastructure, or billing change is needed. VS Code and local Dev Containers are optional. The commands below do not require Make, Docker, GitHub CLI, or an MCP server.
 
 ## Prerequisites
 
-- Git and the GitHub Copilot desktop app, signed in with the personal account used for the event.
-- Copilot access or a configured model provider. Event AI credit activation and funding remain unconfirmed. Ask an organizer if prompted to pay or supply credentials; do not assume organization membership provides credits.
-- **Node.js 22.20+ within 22.x, or Node.js 24.12+ within 24.x**, with bundled npm. Use a current patch of one of these workshop runtime lines. These conservative floors cover the platform-specific lockfile entries too. The app does not install these tools.
+- [Git, as required by the app quickstart](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app#prerequisites), and the GitHub Copilot desktop app, signed in with the personal account used for the event.
+- Use your existing Copilot license. If you do not have a Copilot license, a temporary license will be provided to you during the hackathon. **$100 is an event usage limit, not free credits granted to each participant.** Ask an organizer if access is blocked or you are prompted to buy a plan, enter payment details, or supply an API key.
+- **Node.js 22.20+ within 22.x, or Node.js 24.12+ within 24.x**, with bundled npm. Reuse an installed supported version. These conservative floors cover the platform-specific lockfile entries too. The app does not bundle these tools. The agent must ask permission before software installation, browser downloads, or system changes.
 - Network access for package downloads, Playwright's browser download, and Copilot. Local execution does not mean offline AI.
 
 The version choice comes from the committed manifests and lockfiles, not the age of the template README:
@@ -23,6 +23,10 @@ The version choice comes from the committed manifests and lockfiles, not the age
 | `.devcontainer/devcontainer.json` at repository root | Node 24, Python 3.13, .NET 10, Java 17 |
 
 Neither package declares a top-level Node `engines` or npm version. The workshop uses the 22.20+/22.x or 24.12+/24.x intersection above; it does not claim that every newer Node major is supported. Node 18 is insufficient. These are dependency-derived requirements, not proof of testing every OS or runtime patch. Use the committed lockfiles with `npm ci`; do not update dependencies during setup.
+
+## Optional command reference
+
+The agent should use these exact commands for the default track. You do not need to type them manually. During setup, keep application code, manifests, lockfiles, and tests unchanged. Report errors rather than editing them to make a check pass. Both builds and existing API and frontend test suites must pass before setup is complete.
 
 ## Install and build
 
@@ -95,6 +99,8 @@ cd src
 cd frontend
 npx --no-install playwright install chromium
 ```
+
+Ask permission before this browser download. If Chromium is already installed for the locked Playwright version, reuse it.
 
 Then disable Playwright's automatic Make-based server startup and use the servers you already started:
 
@@ -170,11 +176,11 @@ The API supports `DB_FILE` (default `./data/app.db` relative to the API director
 
 ## Troubleshooting
 
-- **Node command missing or engine warning:** install the documented Node line, reopen your terminal and app if needed so they see the updated PATH, and check `node --version` and `npm --version`.
+- **Node command missing or engine warning:** ask permission before installing the documented Node line or changing system settings. Reopen your terminal and app if needed so they see the updated PATH, and check `node --version` and `npm --version`.
 - **Native SQLite installation fails:** `better-sqlite3` needs a binary matching your OS, architecture, and Node version. Use a supported Node line first. If it falls back to compilation, native build tools may be needed. Ask an organizer rather than installing unrelated runtimes or changing package versions.
 - **Install-script approval warning:** some npm versions require explicit approval for dependency install scripts. Review the named packages and follow that npm version's approval instructions. A successful `npm ci` alone does not prove the native SQLite module can load; check startup too. Do not disable install-script protections globally.
 - **Port already in use:** stop only your own server or choose free ports. Set API `PORT` and `API_CORS_ORIGINS`, frontend `VITE_API_URL`, and pass `npm run dev -- --port <frontend-port>`. Use the same frontend URL for `PLAYWRIGHT_BASE_URL` in the test terminal. In PowerShell, set variables as `$env:NAME = 'value'`; in Bash/zsh, prefix the command with `NAME=value`.
 - **npm flags disappear in PowerShell:** use `npm.cmd`, for example `npm.cmd run dev -- --port 15137`, and check the printed command and URL. If the output is `vite 15137` instead of `vite --port 15137`, the wrapper consumed `--port`; that starts Vite with a different root instead of changing the port.
 - **Frontend cannot load products:** verify the API product URL first, then check `VITE_API_URL` and API CORS origins. Restart Vite after changing its environment. Do not reuse another session's server or database as your baseline.
 - **Browser tests fail:** confirm both servers are running, Chromium is installed, and `PLAYWRIGHT_WEB_SERVER=false` is set in the test terminal. Save the actual failure and ask for help; do not hide it by changing the test.
-- **Copilot access blocked:** confirm the signed-in personal account and ask an organizer to check access. Event credits and funding are not confirmed; no payment change is part of setup.
+- **Copilot access blocked:** confirm the signed-in personal account and ask an organizer to check your existing license or arrange the temporary hackathon license if needed. The $100 event usage limit is not a grant of free credits to each participant. No purchase, API key, or billing change is part of setup.
