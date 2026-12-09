@@ -49,7 +49,7 @@ Fix findings                             ~3 min
 
 ## Optional stretch — model selection & context budgeting
 
-- **Compare models** - Only if confirmed access already includes them, compare Auto (if available) and an explicitly selected model. Otherwise compare prompts with the current model. Do not buy access or assume event credits are active.
+- **Compare models** - Only if confirmed access already includes them, compare Auto (if available) and an explicitly selected model. Otherwise compare prompts with the current model. Ask an organizer if blocked instead of buying access.
 - **Set a context budget** — decide a max number of files and max reference length per file before prompting, and stick to it.
 - **Note the trade-off** — capture how the budget affected quality vs. noise. The reflection is the deliverable.
 

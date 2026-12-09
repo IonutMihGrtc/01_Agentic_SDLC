@@ -28,7 +28,7 @@ This is the final challenge in this four-challenge workshop. Keep wanted changes
 
 ### Optional stretch — model selection & context budgeting
 
-* **Compare models** — If your confirmed access already includes multiple models, generate tests once in **Auto** mode (if available) and once with an **explicitly selected model**. Do not buy access or assume event credits are active. Otherwise compare two prompts with the current model.
+* **Compare models** — If your confirmed access already includes multiple models, generate tests once in **Auto** mode (if available) and once with an **explicitly selected model**. Use only models included in your confirmed access; ask an organizer if blocked instead of buying access. Otherwise compare two prompts with the current model.
 * **Set a context budget** — Before prompting, decide a budget (max number of files, max reference length per file) and stick to it.
 * **Note the trade-off** — Capture how the budget affected quality vs. noise in the generated tests.
 

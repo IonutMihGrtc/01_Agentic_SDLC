@@ -10,69 +10,71 @@ Configure a working environment, confirm GitHub Copilot access, and become famil
 
 ### 1. Connect the event repository in the Copilot app
 
-Complete the [event welcome setup](https://github.com/devx-connect-bucharest-2026/.github/blob/main/profile/README.md) using your personal GitHub account. Install Git and the **GitHub Copilot app**, then sign in with the same account used to accept the event invitation.
+Complete the [event welcome setup](https://github.com/hackathon-black-dog-51/.github/blob/main/profile/README.md) using your personal GitHub account. Install the **GitHub Copilot app**, then sign in with the same account used to accept the event invitation. [The official app quickstart lists Git as a prerequisite](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app#prerequisites); install it if missing.
 
-In the app, click **+** next to **Sessions**, then **Add GitHub repository**. Select **devx-connect-bucharest-2026/01_Agentic_SDLC** and follow the local clone prompts. Do not select a same-named repository under another account.
-
-If the picker does not show it, use **Clone repository** with:
+In the app, click **+** next to **Sessions**, then **Clone repository**. Paste this Git URL and follow the local clone prompts:
 
 ```text
-https://github.com/devx-connect-bucharest-2026/01_Agentic_SDLC.git
+https://github.com/hackathon-black-dog-51/01_Agentic_SDLC.git
 ```
 
-If already cloned, use **Open local folder** instead. See the [official app quickstart](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app).
+If already cloned, use **Open local folder** instead. Optionally, use **Add GitHub repository** to browse for **hackathon-black-dog-51/01_Agentic_SDLC**. Do not select a same-named repository under another account. See the [official app quickstart](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app).
 
 Click **+** next to **Sessions** again and select the connected repository under **Start session in**. Use **local execution** and **Interactive** mode. Do not choose cloud or remote execution. The app may create an isolated local worktree for the session. Run all commands in **that session's working directory**, not a different clone or the original checkout. Ask the agent to show its working directory if unsure.
 
-Use the same session through Challenges 1-4 so later exercises keep the earlier changes. Review its **Changes** view as you work. No fork, team repository, push, or pull request is needed; skip **Create PR** in the generic app quickstart. Before archiving or deleting the session, save wanted work outside its temporary worktree, for example by copying the changed files or exporting a patch. A local commit alone does not protect a worktree from deletion. The event organization is scheduled for deletion on December 12, 2026.
+Use the same session through Challenges 1-4 so later exercises keep the earlier changes. Review its **Changes** view as you work. No fork, team repository, issue, push, or pull request is needed; skip **Create PR** in the generic app quickstart. Before archiving or deleting the session, save wanted work outside its temporary worktree, for example by copying the changed files or exporting a patch. A local commit alone does not protect a worktree from deletion. The event organization is scheduled for deletion on December 11, 2026.
 
 ### 2. Verify tools and Copilot access
 
 Use the **TypeScript API plus frontend** unless you have already prepared an [optional language track](../src/docs/build.md#optional-api-tracks). Installing the app does **not** install application runtimes.
 
-Run these commands in a local terminal, or ask the app's agent to run them and report the output:
+Use your existing Copilot license. If you do not have a Copilot license, a temporary license will be provided to you during the hackathon. **$100 is an event usage limit, not free credits granted to each participant.** If sign-in asks for a purchase, payment details, or an API key, ask an organizer instead. Do not change billing settings.
+
+Paste this into your local Copilot app session:
 
 ```text
-git --version
-node --version
-npm --version
+Prepare to run this workshop locally. Read the repository instructions and
+src/docs/build.md. Show this session's working directory and confirm it is
+the worktree you will use, not another checkout. Check Git, Node.js, and npm,
+and report their versions. Reuse installed Node 22.20+ within 22.x OR
+24.12+ within 24.x with npm. If a required tool is missing or unsupported,
+explain what is needed and ask my permission before installing software
+or changing system settings. Do not modify application code or lockfiles.
+Do not fork, create a team repository or issue, push, create a PR, use cloud
+execution, or change billing. Explain the TypeScript API and frontend entry
+points without editing files.
 ```
 
-Use Node.js **22.20+ within 22.x, or 24.12+ within 24.x**, with its bundled npm. These floors cover platform-specific locked dependencies too. Older Node 18/early Node 20 instructions do not meet the locked dependencies. See the [version evidence](../src/docs/build.md#prerequisites).
-
-Ask Copilot: "Explain the entry points for the TypeScript API and frontend. Do not edit files." A real answer about this repository confirms AI access, not just successful app installation.
-
-**Event AI credits are not confirmed active or funded.** If sign-in asks for a purchase, payment details, or an API key, ask an organizer before continuing. Do not change billing settings to complete the workshop.
+A real answer about this repository confirms AI access, not just successful app installation. See the [version evidence](../src/docs/build.md#prerequisites) for the supported Node.js lines.
 
 ### 3. Install and run the default track
 
-Open two terminals in the session's working directory. These relative `cd` commands work in PowerShell, Bash, and zsh.
-
-**Terminal 1, from the session root:**
+After the tool checks succeed, paste this prompt in the same session:
 
 ```text
-cd src
-cd api-ts
-npm ci
-npm run build
-npm run dev
+Set up the default TypeScript API and frontend in this session's worktree.
+Follow src/docs/build.md, using the committed lockfiles and npm ci for
+src/api-ts and src/frontend. Build both and start their local development
+servers. Ask my permission before installing missing software, downloading
+Playwright's Chromium browser, or making system changes. Do not change
+application code, package manifests, lockfiles, or tests to make setup pass.
+Use only this session's servers and database; do not stop unknown processes.
+Run the existing API tests once and the existing frontend Playwright suite
+against these servers, with Make-based automatic startup disabled as
+documented. Report the working directory, exact commands, test results,
+frontend/API/Swagger URLs, and any errors or blocked steps. Confirm the
+servers respond and leave them running for the exercises. Do not report
+setup complete until both builds and existing test suites pass. No forks,
+team repositories, issues, pushes, PRs, cloud execution, or billing changes.
 ```
 
-**Terminal 2, from the session root:**
+Review permission requests before approving them. Exact commands remain in the [build and test guide](../src/docs/build.md#optional-command-reference) as optional reference and troubleshooting, not required manual steps.
 
-```text
-cd src
-cd frontend
-npm ci
-npm run build
-npm run dev
-```
-
-Keep both processes running. Open [the frontend](http://localhost:5137), browse **Products**, and check [the API product response](http://localhost:3000/api/products) and [Swagger UI](http://localhost:3000/api-docs). The API creates and seeds its local SQLite database automatically. You do not need a database server or a separate SQLite installation.
+Keep both processes running. Open the reported frontend URL and browse **Products**. Default URLs are [the frontend](http://localhost:5137), [the API product response](http://localhost:3000/api/products), and [Swagger UI](http://localhost:3000/api-docs). The API creates and seeds its local SQLite database automatically. You do not need a database server or a separate SQLite installation.
 
 The API development command does not watch for source changes. After later API edits, stop it with **Ctrl+C** and run `npm run dev` again. The frontend reloads automatically.
 
-If either port is in use, do not stop an unknown process. See the [port and installation troubleshooting](../src/docs/build.md#troubleshooting). Run the [existing baseline tests](../src/docs/build.md#run-the-existing-tests) before changing code and record any failures.
+If either port is in use, do not stop an unknown process. See the [port and installation troubleshooting](../src/docs/build.md#troubleshooting). Keep the [baseline test results](../src/docs/build.md#run-the-existing-tests), including any failures, before changing code.
 
 ### 4. Explore the repository
 
@@ -84,6 +86,7 @@ VS Code and local Dev Containers are optional tools, not replacements required f
 
 * The event repository is open in a local Copilot app session and Copilot answers a repository question.
 * The frontend and at least one API build and run locally.
+* Both existing API and frontend test suites pass. If a baseline or environment failure remains, record the command and error, resolve it, and rerun before marking setup complete.
 * You can describe how the frontend, selected API, and shared database fit together.
 
 ### Optional stretch — repo-wide agent context
