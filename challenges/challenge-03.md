@@ -14,6 +14,26 @@ Pick up an additional feature from the Octocat Supply backlog and deliver it wit
 * **Add tests** — Extend existing API/repository tests and Playwright frontend flows where relevant. Follow the [existing test commands](../src/docs/build.md#run-the-existing-tests); do not add a new test framework.
 * **Review** — Ask Copilot to review the local diff before considering it done. No issue creation, Git push, or pull request is required.
 
+### Short prompts
+
+Start with:
+
+```text
+Read assets/backlog.md and help me choose one feature.
+```
+
+Tell Copilot your choice, then ask:
+
+```text
+Plan the feature we chose. Wait for my approval.
+```
+
+Check the scope and affected files. After you approve the plan:
+
+```text
+Implement the plan, add tests, and review the changes.
+```
+
 ## Success criteria
 
 * A new, working backlog feature is delivered end to end and demonstrable in the running app.

@@ -30,42 +30,29 @@ Use the **TypeScript API plus frontend** unless you have already prepared an [op
 
 Use your existing Copilot license. If you do not have a Copilot license, a temporary license will be provided to you during the hackathon. **$100 is an event usage limit, not free credits granted to each participant.** If sign-in asks for a purchase, payment details, or an API key, ask an organizer instead. Do not change billing settings.
 
-Paste this into your local Copilot app session:
+Have Copilot read this challenge and the repository instructions. It should show the session's working directory, confirm it will use that worktree, and report Git, Node.js, and npm versions. Reuse **Node.js 22.20+ within 22.x, or 24.12+ within 24.x**, with npm. Ask permission before installing missing or unsupported tools or changing system settings. Do not edit files during these checks.
+
+Type this in your local Copilot app session:
 
 ```text
-Prepare to run this workshop locally. Read the repository instructions and
-src/docs/build.md. Show this session's working directory and confirm it is
-the worktree you will use, not another checkout. Check Git, Node.js, and npm,
-and report their versions. Reuse installed Node 22.20+ within 22.x OR
-24.12+ within 24.x with npm. If a required tool is missing or unsupported,
-explain what is needed and ask my permission before installing software
-or changing system settings. Do not modify application code or lockfiles.
-Do not fork, create a team repository or issue, push, create a PR, use cloud
-execution, or change billing. Explain the TypeScript API and frontend entry
-points without editing files.
+Read challenges/challenge-01.md. Check my tools and explain the app.
 ```
 
 A real answer about this repository confirms AI access, not just successful app installation. See the [version evidence](../src/docs/build.md#prerequisites) for the supported Node.js lines.
 
 ### 3. Install and run the default track
 
-After the tool checks succeed, paste this prompt in the same session:
+After the tool checks succeed, use the [build and test guide](../src/docs/build.md) in the same session. During setup:
+
+* Use `npm ci` with the committed lockfiles for the TypeScript API and frontend. Do not change application code, manifests, lockfiles, or tests to make setup pass.
+* Ask permission before installing missing software, downloading Playwright's Chromium browser, or changing system settings. Use only this session's servers and database; do not stop unknown processes.
+* Build both components, start their development servers, and check that they respond. Run the existing API tests once and the frontend Playwright suite with Make-based automatic startup disabled.
+* Report the working directory, commands, results, frontend/API/Swagger URLs, and any errors or blocked steps. Leave the servers running. Setup is complete only when both builds and existing test suites pass.
+
+Type:
 
 ```text
-Set up the default TypeScript API and frontend in this session's worktree.
-Follow src/docs/build.md, using the committed lockfiles and npm ci for
-src/api-ts and src/frontend. Build both and start their local development
-servers. Ask my permission before installing missing software, downloading
-Playwright's Chromium browser, or making system changes. Do not change
-application code, package manifests, lockfiles, or tests to make setup pass.
-Use only this session's servers and database; do not stop unknown processes.
-Run the existing API tests once and the existing frontend Playwright suite
-against these servers, with Make-based automatic startup disabled as
-documented. Report the working directory, exact commands, test results,
-frontend/API/Swagger URLs, and any errors or blocked steps. Confirm the
-servers respond and leave them running for the exercises. Do not report
-setup complete until both builds and existing test suites pass. No forks,
-team repositories, issues, pushes, PRs, cloud execution, or billing changes.
+Make sure all dependencies are installed, then build, run, and test this repo.
 ```
 
 Review permission requests before approving them. Exact commands remain in the [build and test guide](../src/docs/build.md#optional-command-reference) as optional reference and troubleshooting, not required manual steps.

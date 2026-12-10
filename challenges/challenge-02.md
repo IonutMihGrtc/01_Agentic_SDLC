@@ -20,6 +20,20 @@ Continue in the **same local Copilot app session** from Challenge 1, using the T
 
 Restart the API after backend edits and keep the frontend running. The [local build and test guide](../src/docs/build.md) has the exact commands.
 
+### Short prompts
+
+Start with:
+
+```text
+Explain what is missing from the cart and plan the changes.
+```
+
+Check that the plan covers the actions above. After you approve it:
+
+```text
+Implement the cart plan and check the full cart flow.
+```
+
 ## Success criteria
 
 * A user can add products to the cart, update quantities, and remove items.
