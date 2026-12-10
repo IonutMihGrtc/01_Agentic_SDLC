@@ -14,6 +14,22 @@ Bring the testing and review of the application up to Octocat standards by runni
 * **Review the code** — In the same local Copilot app session, ask the agent to review recent changes for correctness, security, and data integrity. Inspect the local **Changes** view; no GitHub pull request or hosted review is required.
 * **Fix what you find** — Address issues surfaced by the tests and review, prioritising security and correctness over style.
 
+### Short prompts
+
+In the same session, start with:
+
+```text
+Run both existing test suites and add tests for gaps in our new features.
+```
+
+Inspect the new tests and results, then ask:
+
+```text
+Review our changes for correctness, security, and data integrity. Fix the findings.
+```
+
+Review the fixes and rerun both suites before marking the challenge complete.
+
 ## Success criteria
 
 * Existing API and frontend test suites pass.
